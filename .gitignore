@@ -1,0 +1,7 @@
+.venv
+*.jpeg
+*.csv
+.DS_Store
+*.pyc
+
+!.gitkeep
