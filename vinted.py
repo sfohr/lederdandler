@@ -17,9 +17,7 @@ class Vinted:
         """
         Args:
             Proxy : proxy to be used to bypass vinted's limite rate
-
         """
-
         if proxy is not None:
             requester.session.proxies.update(proxy)
 
@@ -27,7 +25,6 @@ class Vinted:
 
 
 class Urls:
-
     VINTED_API_URL = f"https://www.vinted.de/api/v2"
     VINTED_PRODUCTS_ENDPOINT = "catalog/items"
 
@@ -66,7 +63,6 @@ class Item:
 
 
 class Items:
-
     def search(self, url, nbrItems: int = 20, page: int =1, time: int = None, json: bool = False) -> List[Item]:
         """
         Retrieves items from a given search url on vited.
@@ -93,7 +89,6 @@ class Items:
 
         except HTTPError as err:
             raise err
-
 
     def parseUrl(self, url, nbrItems=20, page=1, time=None) -> Dict:
         """
@@ -168,15 +163,11 @@ MAX_RETRIES = 3
 
 
 class Requester:
-
-
     def __init__(self):
         self.session = requests.Session()
         self.session.headers.update(HEADERS)
         self.VINTED_AUTH_URL = f"https://www.vinted.de/auth/token_refresh"
         #self.setCookies()
-
-
 
     def get(self, url, params=None):
         """
@@ -198,7 +189,6 @@ class Requester:
                 elif response.status_code == 200 or tried == MAX_RETRIES:
                     return response
 
-
         return HTTPError
 
     def post(self,url, params=None):
@@ -207,21 +197,14 @@ class Requester:
         return response
 
     def setCookies(self):
-
-
         self.session.cookies.clear_session_cookies()
-
-
         try:
-
             self.post(self.VINTED_AUTH_URL)
             print("Cookies set!")
-
         except Exception as e:
             print(
                 f"There was an error fetching cookies for vinted\n Error : {e}"
             )
-
 
 requester = Requester()
 
